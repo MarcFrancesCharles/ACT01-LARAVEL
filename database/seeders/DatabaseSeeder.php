@@ -2,21 +2,23 @@
 
 namespace Database\Seeders;
 
-// use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use App\Models\User;
+use App\Models\Task;
+
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
 {
     /**
-     * Seed the application's database.
+     * Sembrem dades a la base de dades
+     * Crea usuaris fictícis amb tasques associades
      */
     public function run(): void
     {
-        // \App\Models\User::factory(10)->create();
-
-        // \App\Models\User::factory()->create([
-        //     'name' => 'Test User',
-        //     'email' => 'test@example.com',
-        // ]);
+        // Creem 5 usuaris amb la factory
+        // Cada usuari tindrà 2 tasques associades mitjançant la relació 'has'
+        User::factory(5)
+            ->has(Task::factory()->count(2)) // Crea 2 tasques per a cada usuari
+            ->create();
     }
 }

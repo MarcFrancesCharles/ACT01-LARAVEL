@@ -13,12 +13,9 @@ use App\Http\Controllers\UserController;
 |
 */
 
+use App\Models\User;
+
 Route::get('/', function () {
-    return view('prueba');
+    $users = User::with('tasks')->get();
+    return view('users', compact('users'));
 });
-Route::post('/',[UserController::class,'store'])->name('usuarios');
-
-
-Route::get('/{id}',[UserController::class,'show'])->name('usuarios-show');
-Route::patch('/{id}',[UserController::class,'update'])->name('usuarios-update');
-Route::delete('/{id}',[UserController::class,'delete'])->name('usuarios-delete');
